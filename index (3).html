@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tebak Valentine 💘</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(to top, #ff9a9e, #fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:cursive;
+  text-align:center;
+  overflow:hidden;
+}
+
+h2{
+  color:white;
+}
+
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  text-align:center;
+}
+
+button{
+  margin-top:10px;
+  padding:8px 15px;
+  border:none;
+  border-radius:10px;
+  background:#ff6b81;
+  color:white;
+  cursor:pointer;
+}
+
+#chocolate{
+  font-size:80px;
+  display:none;
+  margin-top:20px;
+  animation: pop 1s ease forwards;
+}
+
+@keyframes pop{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+#shakeText{
+  display:none;
+  color:white;
+  margin-top:10px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0.3;}
+  100%{opacity:1;}
+}
+
+#message{
+  display:none;
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  width:85%;
+  max-width:350px;
+  box-shadow:0 0 25px rgba(0,0,0,0.3);
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:20px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{ transform: translateY(0); opacity:1; }
+  100%{ transform: translateY(-200px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Kapan Hari Valentine tiba? 💘</h2>
+
+<input type="text" id="answer" placeholder="Tulis jawaban...">
+<br>
+<button onclick="checkAnswer()">Jawab</button>
+
+<div id="chocolate">🍫</div>
+<div id="shakeText">📳 Goyangkan HP kamu!</div>
+
+<div id="message">
+<p>
+Hi Beautiful Girl, Happy Valentine's Day, have a nice day.  
+Sorry, I can't give you chocolate in person because we are in different places,  
+but one thing you know is that I love you. Please always smile because it makes  
+the shining sun happy to see you happy. I love you so much my girl ♥️
+</p>
+</div>
+
+<script>
+let shakeEnabled = false;
+let lastX = null;
+let lastY = null;
+let lastZ = null;
+
+function checkAnswer(){
+  let ans = document.getElementById("answer").value.toLowerCase();
+  if(ans.includes("14")){
+    document.getElementById("chocolate").style.display="block";
+    document.getElementById("shakeText").style.display="block";
+    shakeEnabled = true;
+  }else{
+    alert("Salahhh 🤭 coba lagi yaa");
+  }
+}
+
+window.addEventListener("devicemotion", function(event){
+  if(!shakeEnabled) return;
+
+  let acc = event.accelerationIncludingGravity;
+  if(!acc) return;
+
+  if(lastX !== null){
+    let deltaX = Math.abs(lastX - acc.x);
+    let deltaY = Math.abs(lastY - acc.y);
+    let deltaZ = Math.abs(lastZ - acc.z);
+
+    if(deltaX + deltaY + deltaZ > 25){
+      showMessage();
+      shakeEnabled = false;
+    }
+  }
+
+  lastX = acc.x;
+  lastY = acc.y;
+  lastZ = acc.z;
+});
+
+function showMessage(){
+  document.getElementById("message").style.display="block";
+
+  for(let i=0;i<25;i++){
+    createHeart();
+  }
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="♥";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },3000);
+}
+</script>
+
+</body>
+</html>
